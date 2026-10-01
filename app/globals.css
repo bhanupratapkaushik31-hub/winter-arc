@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+/* ================================================================
+   WINTER ARC — GLOBAL DESIGN SYSTEM
+   Cold, tactical, cinematic dark theme
+================================================================ */
+
+:root {
+  --background: #030509;
+  --foreground: #e6edf3;
+  --surface-dark: #070a10;
+  --card-bg: rgba(10, 15, 26, 0.75);
+  --card-border: rgba(148, 163, 184, 0.12);
+  --accent-cyan: #38bdf8;
+  --accent-ice: #93c5fd;
+  --glow-cyan: rgba(56, 189, 248, 0.15);
+
+  /* Font tokens */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ================================================================
+   BASE
+================================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Mono font for monospace elements */
+code,
+pre,
+kbd,
+samp,
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* ================================================================
+   GLASSMORPHISM CARD SYSTEM
+================================================================ */
+
+.arc-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.arc-card:hover {
+  border-color: rgba(56, 189, 248, 0.2);
+  box-shadow: 0 8px 30px -4px rgba(56, 189, 248, 0.06);
+}
+
+.arc-card-active {
+  border-color: rgba(56, 189, 248, 0.4) !important;
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.12) !important;
+}
+
+/* ================================================================
+   TEXT UTILITIES
+================================================================ */
+
+.text-steel { color: #94a3b8; }
+.text-ice   { color: #bae6fd; }
+
+.glow-text {
+  text-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+}
+
+.glow-border {
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+}
+
+/* ================================================================
+   SCROLLBARS — Tactical
+================================================================ */
+
+::-webkit-scrollbar       { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+/* ================================================================
+   ANIMATIONS
+================================================================ */
+
+/* Subtle beacon pulse */
+@keyframes coldPulse {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scale(1);
+    filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.4));
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.7));
+  }
+}
+
+.cold-pulse {
+  animation: coldPulse 3s ease-in-out infinite;
+}
+
+/* Atmospheric frost breathing */
+@keyframes frostBreath {
+  0%, 100% { opacity: 0.25; }
+  50%       { opacity: 0.55; }
+}
+
+.frost-breath {
+  animation: frostBreath 6s ease-in-out infinite;
+}
+
+/* Scanline sweep */
+@keyframes scanSweep {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 100%; }
+}
+
+.scan-effect {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(56, 189, 248, 0.01) 2px,
+    rgba(56, 189, 248, 0.01) 4px
+  );
+  animation: scanSweep 8s linear infinite;
+}
+
+/* Number counter shimmer */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.count-up { animation: countUp 0.5s ease-out forwards; }
+
+/* Progress bar fill */
+@keyframes fillBar {
+  from { width: 0%; }
+}
+
+.fill-bar { animation: fillBar 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* Slide in from right */
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.slide-in-right { animation: slideInRight 0.3s ease-out forwards; }
+
+/* ================================================================
+   FOCUS MODE BACKDROP
+================================================================ */
+
+.focus-backdrop {
+  background: radial-gradient(ellipse at center, rgba(3, 5, 9, 0.97) 60%, rgba(3, 5, 9, 0.99) 100%);
+}
+
+/* ================================================================
+   DISCIPLINE SCORE RING
+================================================================ */
+
+.score-ring-track  { fill: none; stroke: rgba(255, 255, 255, 0.04); }
+.score-ring-fill   {
+  fill: none;
+  stroke: #38bdf8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.5));
+}
+
+/* ================================================================
+   RECHARTS OVERRIDES
+================================================================ */
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(255, 255, 255, 0.04);
+}
+
+.recharts-tooltip-wrapper {
+  outline: none;
+}
+
+/* ================================================================
+   FORM INPUTS
+================================================================ */
+
+input[type="text"],
+input[type="number"],
+input[type="time"],
+textarea,
+select {
+  color-scheme: dark;
+}
+
+input[type="range"] {
+  accent-color: #38bdf8;
+}
+
+/* ================================================================
+   MOBILE OPTIMIZATIONS
+================================================================ */
+
+@media (max-width: 768px) {
+  .arc-card {
+    border-radius: 0.625rem;
+  }
+}
+
+/* Safe area padding for devices with notch/home indicator */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

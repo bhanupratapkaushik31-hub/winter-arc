@@ -1,0 +1,16 @@
+{
+  "name": "WINTER ARC — 92 DAYS",
+  "short_name": "Winter Arc",
+  "description": "Personal discipline, fitness, study, coding, and self-improvement operating system for the 92-day challenge.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#030407",
+  "theme_color": "#05070a",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}
