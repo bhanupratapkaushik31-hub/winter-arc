@@ -40,3 +40,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# sensitive & local files
+*.key
+secrets.*
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE & logs
+.vscode/
+.idea/
+*.log
